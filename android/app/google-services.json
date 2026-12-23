@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "48080476063",
+    "project_id": "movie-browser-a1bc5",
+    "storage_bucket": "movie-browser-a1bc5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:48080476063:android:a39d609aca33172411cfaa",
+        "android_client_info": {
+          "package_name": "com.example.movie_browser"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7nrTrunAi6ULawM0IbojfbAG2wK2fgsY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
