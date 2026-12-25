@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../models/category_model.dart';
+import '../models/item_model.dart';
 
 class ApiService {
   static const _host = 'api.themoviedb.org';
@@ -23,5 +24,16 @@ class ApiService {
     return (data['genres'] as List)
         .map((e) => CategoryModel.fromJson(e as Map<String, dynamic>))
         .toList();
+  }
+
+  Future<List<ItemModel>> getMoviesByGenre(int genreId) async {
+    final data = await _get('/discover/movie', {'with_genres': '$genreId'});
+    return (data['results'] as List)
+        .map((e) => ItemModel.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<ItemModel> getMovieDetails(int movieId) async {
+    return ItemModel.fromJson(await _get('/movie/$movieId'));
   }
 }
