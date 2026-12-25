@@ -4,7 +4,9 @@ import 'package:provider/provider.dart';
 
 import 'firebase_options.dart';
 import 'providers/auth_provider.dart';
+import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
+import 'services/auth_service.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
@@ -27,6 +29,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(theme: appTheme, home: const LoginScreen());
+    return MaterialApp(
+      theme: appTheme,
+      home: AuthService().currentUser == null
+          ? const LoginScreen()
+          : const HomeScreen(),
+    );
   }
 }
